@@ -1,0 +1,752 @@
+{
+  "version": 1,
+  "nota": "Catálogo público. Solo prendas con foto y precio de venta. La alpaca no se ofrece aquí. Cada pieza se encarga por pedido.",
+  "productos": [
+    {
+      "codigo": "PON-TRA-001",
+      "nombre": "Poncho tradicional para varón",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "hombre",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-tradicional-varon-referencia-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho tradicional para varón, de mezcla de fibras. Se encarga por pedido, según el diseño de la foto."
+    },
+    {
+      "codigo": "PON-TRA-011",
+      "nombre": "Poncho negro con llamas para varón",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 270,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "hombre",
+      "fechaRegistro": "2026-12-15",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-negro-llamas-varon-web.jpg",
+          "tipo": "imagen comercial de referencia",
+          "ancla": "arriba"
+        }
+      ],
+      "descripcion": "Poncho negro con llamas y guarda de colores, para varón. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "PON-TRA-002",
+      "nombre": "Poncho verde y crema",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-verde-crema-referencia-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho verde y crema de mezcla de fibras. Se encarga por pedido, según el diseño de la foto."
+    },
+    {
+      "codigo": "PON-TRA-003",
+      "nombre": "Poncho marrón y crema",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-marron-crema-referencia-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho marrón y crema de mezcla de fibras. Se encarga por pedido, según el diseño de la foto."
+    },
+    {
+      "codigo": "PON-TRA-004",
+      "nombre": "Poncho gris y crema",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-gris-crema-referencia-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho gris y crema de mezcla de fibras. Se encarga por pedido, según el diseño de la foto."
+    },
+    {
+      "codigo": "PON-TRA-005",
+      "nombre": "Poncho crema con llamas",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/01-poncho-portada.jpg",
+          "tipo": "imagen comercial de referencia",
+          "ancla": "arriba"
+        }
+      ],
+      "descripcion": "Poncho crema con llamas y guarda geométrica. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "PON-TRA-006",
+      "nombre": "Poncho con cierre y llamas",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-mujer-modelo-5-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho con cierre y motivos de llamas. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "PON-TRA-007",
+      "nombre": "Poncho verde abierto",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-verde-abierto-1-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        },
+        {
+          "ruta": "public/imagenes/ponchos/poncho-verde-abierto-2-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho verde de diseño abierto. Las dos fotos muestran el mismo diseño. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "PON-TRA-008",
+      "nombre": "Poncho rojo abierto",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-rojo-abierto-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho rojo de diseño abierto. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "PON-TRA-009",
+      "nombre": "Poncho geométrico para hombre",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 250,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "hombre",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-hombre-montana-colores-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho para hombre con diseño geométrico. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "PON-TRA-010",
+      "nombre": "Poncho crema geométrico",
+      "categoria": "Ponchos",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 140,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/ponchos/poncho-mujer-crema-montana-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Poncho crema con diseño geométrico. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "CHO-TRA-001",
+      "nombre": "Chompa con cierre para mujer",
+      "categoria": "Chompas",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 60,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/chompas/prenda-cierre-mujer-pendiente-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Chompa con cierre para mujer. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "CHO-TRA-002",
+      "nombre": "Chompa con cierre para hombre",
+      "categoria": "Chompas",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 80,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "hombre",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/chompas/prenda-cierre-hombre-pendiente-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Chompa con cierre para hombre. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "CHO-TRA-003",
+      "nombre": "Chompa gris con llamas",
+      "categoria": "Chompas",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 80,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "hombre",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/chompas/chompa-gris-referencia-web.jpg",
+          "tipo": "imagen comercial de referencia"
+        }
+      ],
+      "descripcion": "Chompa gris con franja de llamas. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "CHO-TRA-004",
+      "nombre": "Chompa de llamas",
+      "categoria": "Chompas",
+      "coleccion": "Tradición Andina",
+      "material": "Mezcla de fibras",
+      "precioVentaPen": 60,
+      "tallas": [
+        "M/L"
+      ],
+      "publicoObjetivo": "mujer",
+      "fechaRegistro": "2026-10-09",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/chompas/02-chompa-de-llamas.jpg",
+          "tipo": "imagen comercial de referencia",
+          "ancla": "arriba"
+        }
+      ],
+      "descripcion": "Chompa con llamas y franjas de color. Mezcla de fibras. Se encarga por pedido."
+    },
+    {
+      "codigo": "ACC-VIN-G01",
+      "nombre": "Vincha gruesa negra y crema",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 0,
+            "y": 0,
+            "ancho": 220,
+            "alto": 345,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha gruesa negra y crema. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-G02",
+      "nombre": "Vincha gruesa rosa y crema",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 226,
+            "y": 0,
+            "ancho": 213,
+            "alto": 345,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha gruesa rosa y crema. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-G03",
+      "nombre": "Vincha gruesa fucsia y roja",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 446,
+            "y": 0,
+            "ancho": 213,
+            "alto": 345,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha gruesa fucsia y roja. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-G04",
+      "nombre": "Vincha gruesa marrón y crema",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 666,
+            "y": 0,
+            "ancho": 213,
+            "alto": 345,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha gruesa marrón y crema. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-G05",
+      "nombre": "Vincha gruesa multicolor",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 886,
+            "y": 0,
+            "ancho": 214,
+            "alto": 345,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha gruesa multicolor. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-F01",
+      "nombre": "Vincha floral negra",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 0,
+            "y": 352,
+            "ancho": 220,
+            "alto": 381,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha floral negra. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-F02",
+      "nombre": "Vincha floral fucsia",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 226,
+            "y": 352,
+            "ancho": 213,
+            "alto": 381,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha floral fucsia. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-F03",
+      "nombre": "Vincha floral turquesa",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 446,
+            "y": 352,
+            "ancho": 213,
+            "alto": 381,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha floral turquesa. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-F04",
+      "nombre": "Vincha floral amarilla",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 666,
+            "y": 352,
+            "ancho": 213,
+            "alto": 381,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha floral amarilla. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-F05",
+      "nombre": "Vincha floral azul",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-gruesas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 886,
+            "y": 352,
+            "ancho": 214,
+            "alto": 381,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha floral azul. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-B01",
+      "nombre": "Vincha bordada de círculos",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-bordadas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 0,
+            "y": 0,
+            "ancho": 240,
+            "alto": 340,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha bordada de círculos. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-B02",
+      "nombre": "Vincha bordada zigzag andino",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-bordadas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 247,
+            "y": 0,
+            "ancho": 212,
+            "alto": 340,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha bordada zigzag andino. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-B03",
+      "nombre": "Vincha bordada de espirales",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-bordadas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 467,
+            "y": 0,
+            "ancho": 215,
+            "alto": 340,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha bordada de espirales. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-B04",
+      "nombre": "Vincha bordada de ondas florales",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-bordadas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 0,
+            "y": 349,
+            "ancho": 334,
+            "alto": 384,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha bordada de ondas florales. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-VIN-B05",
+      "nombre": "Vincha bordada tradicional andina",
+      "categoria": "Accesorios",
+      "grupo": "Vinchas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "publicoObjetivo": "mujer",
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/vinchas-bordadas-referencia-web.jpg",
+          "tipo": "recorte de imagen comercial de referencia",
+          "recorte": {
+            "x": 341,
+            "y": 349,
+            "ancho": 341,
+            "alto": 384,
+            "origenAncho": 1100,
+            "origenAlto": 733
+          }
+        }
+      ],
+      "descripcion": "Vincha bordada tradicional andina. La foto muestra un diseño de referencia. La disponibilidad se confirma al coordinar el pedido."
+    },
+    {
+      "codigo": "ACC-CHA-001",
+      "nombre": "Chalina",
+      "categoria": "Accesorios",
+      "grupo": "Chalinas",
+      "coleccion": "Tradición Andina",
+      "material": "Material pendiente de confirmar",
+      "precioVentaPen": 10,
+      "tallas": [],
+      "porPedido": true,
+      "fotografias": [
+        {
+          "ruta": "public/imagenes/accesorios/chalina-rosada-llamas-web.jpg",
+          "tipo": "imagen comercial de referencia",
+          "ancla": "arriba"
+        }
+      ],
+      "descripcion": "Chalina tejida en tonos rosados, con una llama, guarda geométrica y flecos. Se encarga por pedido."
+    }
+  ]
+}
