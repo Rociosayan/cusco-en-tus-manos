@@ -82,6 +82,7 @@ export function Ficha({ producto, onCerrar, onAgregar }: Props) {
                   Agregar a la bolsa
                 </button>
               </div>
+              <p className="rounded-md border border-border bg-muted/50 px-3 py-2 text-sm leading-snug text-foreground">Entrega en tu hotel en Cusco. Coordinamos el día por WhatsApp.</p>
               <p className="text-xs text-muted-foreground">Agregar a la bolsa no reserva la prenda ni confirma la compra. La disponibilidad, el pago y el envío se confirman al coordinar el pedido.</p>
               {sugerirVinchas && vinchas.length > 0 && (
                 <div className="rounded-lg border border-border bg-muted/40 p-4">
