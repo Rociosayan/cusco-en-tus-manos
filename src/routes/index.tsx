@@ -81,7 +81,6 @@ export const Route = createFileRoute("/")({
 
 const kits = [
   { nombre: "Chompa con cierre, vincha gruesa y chalina", imagen: "/imagenes/kits/kit-vincha-gruesa-chompa-chalina-web.jpg", piezas: ["Chompa con cierre", "Vincha gruesa", "Chalina"] },
-  { nombre: "Chompa crema, vincha gruesa y chalina", imagen: "/imagenes/kits/kit-vincha-gruesa-chompa-crema-chalina-web.jpg", piezas: ["Chompa crema con llamas", "Vincha gruesa", "Chalina"] },
   { nombre: "Chompa crema, vincha tejida y chalina", imagen: "/imagenes/kits/kit-vincha-tejida-chompa-chalina-web.jpg", piezas: ["Chompa crema con llamas", "Vincha tejida", "Chalina"] },
 ];
 
