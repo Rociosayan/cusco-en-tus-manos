@@ -2,9 +2,9 @@ import { MATERIAL_PENDIENTE, precioTexto, tienePrecio, type Producto } from "@/l
 import { FotoPendiente } from "./FotoPendiente";
 import { FotoProducto } from "./FotoProducto";
 
-type Props = { producto: Producto; onVer: () => void; onAgregar: () => void; prioridad?: boolean };
+type Props = { producto: Producto; onVer: () => void; onAgregar: () => void; prioridad?: boolean; favorito?: boolean; onFavorito?: () => void };
 
-export function TarjetaProducto({ producto, onVer, onAgregar, prioridad = false }: Props) {
+export function TarjetaProducto({ producto, onVer, onAgregar, prioridad = false, favorito = false, onFavorito }: Props) {
   const foto = producto.fotografias[0];
   const conPrecio = tienePrecio(producto);
   return (
@@ -26,7 +26,20 @@ export function TarjetaProducto({ producto, onVer, onAgregar, prioridad = false 
       </button>
       <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
         {producto.grupo && <span className="text-[11px] font-medium tracking-[0.14em] text-secondary uppercase">{producto.grupo}</span>}
-        <h3 className="font-display text-base leading-tight sm:text-lg">{producto.nombre}</h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-display text-base leading-tight sm:text-lg">{producto.nombre}</h3>
+          {onFavorito && (
+            <button
+              type="button"
+              onClick={onFavorito}
+              aria-pressed={favorito}
+              aria-label={favorito ? "Quitar de favoritos" : "Agregar a favoritos"}
+              className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border text-lg leading-none ${favorito ? "border-primary bg-primary/10 text-primary" : "border-input text-muted-foreground hover:bg-muted"}`}
+            >
+              <span aria-hidden="true">{favorito ? "♥" : "♡"}</span>
+            </button>
+          )}
+        </div>
         <p className={conPrecio ? "text-lg font-bold text-accent" : "text-sm font-medium text-muted-foreground italic"}>{precioTexto(producto)}</p>
         <p className="text-xs text-muted-foreground">
           {[producto.tallas.length ? `Talla ${producto.tallas.join(", ")}` : "", producto.material !== MATERIAL_PENDIENTE ? producto.material : "", "Por pedido"]
