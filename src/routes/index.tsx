@@ -382,7 +382,7 @@ function Tienda() {
       </footer>
 
       <Ficha producto={ficha} onCerrar={() => setFicha(null)} onAgregar={(producto, cantidad) => bolsa.agregar(producto, cantidad)} />
-      <Bolsa abierta={bolsaAbierta} onAbrir={setBolsaAbierta} lineas={bolsa.lineas} onCambiar={bolsa.cambiar} onQuitar={bolsa.quitar} />
+      <Bolsa abierta={bolsaAbierta} onAbrir={setBolsaAbierta} lineas={bolsa.lineas} onCambiar={bolsa.cambiar} onQuitar={bolsa.quitar} whatsapp={WHATSAPP} />
       <Llamita />
     </div>
   );
