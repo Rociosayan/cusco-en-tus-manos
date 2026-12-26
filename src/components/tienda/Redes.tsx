@@ -10,14 +10,14 @@ const iconos = {
 
 const orden: Red[] = ["Instagram", "TikTok", "Facebook"];
 
-export function Redes({ pie = false, cuentas = urls }: { pie?: boolean; cuentas?: Record<Red, string> }) {
+export function Redes({ cabecera = false, pie = false, cuentas = urls }: { cabecera?: boolean; pie?: boolean; cuentas?: Record<Red, string> }) {
   const { en, tr } = useTextos();
   const redes = orden.map(red => ({ red, href: perfil(red, cuentas[red]) }));
   const titulo = redes.every(r => r.href) ? tr("Síguenos") : en ? "Social media" : "Redes sociales";
   return (
-    <div className={pie ? "mx-auto max-w-6xl px-4 pb-24" : "mt-5 border-t pt-4"}>
-      <p className="text-xs font-semibold uppercase tracking-wider">{titulo}</p>
-      <ul aria-label={titulo} className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+    <div className={cabecera ? "order-last flex w-full justify-center pt-1 min-[600px]:order-none min-[600px]:w-auto min-[600px]:flex-1 min-[600px]:pt-0 min-[1620px]:flex-none" : pie ? "mx-auto max-w-6xl px-4 pb-24" : "mt-5 border-t pt-4"}>
+      {!cabecera && <p className="text-xs font-semibold uppercase tracking-wider">{titulo}</p>}
+      <ul aria-label={titulo} className={cabecera ? "flex items-center gap-3 sm:gap-4" : "mt-3 flex flex-wrap items-center gap-x-5 gap-y-3"}>
         {redes.map(({ red, href }) => {
           const icono = (
             <svg viewBox="0 0 24 24" fill="currentColor" className="size-6" aria-hidden="true">
@@ -32,7 +32,7 @@ export function Redes({ pie = false, cuentas = urls }: { pie?: boolean; cuentas?
                   {icono}{red}
                 </a>
               ) : (
-                <span role="img" aria-label={red} className={pie ? "block text-background" : "block text-primary"}>
+                <span role="img" aria-label={red} className={cabecera ? "block text-current" : pie ? "block text-background" : "block text-primary"}>
                   {icono}
                 </span>
               )}

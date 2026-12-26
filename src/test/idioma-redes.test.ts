@@ -21,9 +21,9 @@ it("traduce las 31 prendas sin alterar los códigos ni el importe", () => {
   for(const parte of ["Llama sweater","120.00","Por la tarde","Cusco"]) expect(texto).toContain(parte);
 });
 
-it("muestra tres iconos sin enlaces en contacto y pie y rechaza destinos incorrectos", () => {
-  for (const pie of [false, true]) {
-    const html = renderToStaticMarkup(createElement(Redes, { pie }));
+it("muestra tres iconos sin enlaces en cabecera, contacto y pie y rechaza destinos incorrectos", () => {
+  for (const props of [{cabecera:true}, {}, {pie:true}]) {
+    const html = renderToStaticMarkup(createElement(Redes, props));
     expect(html.match(/<svg/g)).toHaveLength(3);
     expect(html).not.toMatch(/<a |<button|href=/);
     for (const red of ["Instagram", "TikTok", "Facebook"]) expect(html).toContain('aria-label="' + red + '"');
