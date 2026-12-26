@@ -21,15 +21,20 @@ it("traduce las 31 prendas sin alterar los códigos ni el importe", () => {
   for(const parte of ["Llama sweater","120.00","Por la tarde","Cusco"]) expect(texto).toContain(parte);
 });
 
-it("oculta perfiles vacíos y rechaza destinos incorrectos", () => {
-  expect(renderToStaticMarkup(createElement(Redes))).toBe("");
+it("muestra tres iconos sin enlaces en contacto y pie y rechaza destinos incorrectos", () => {
+  for (const pie of [false, true]) {
+    const html = renderToStaticMarkup(createElement(Redes, { pie }));
+    expect(html.match(/<svg/g)).toHaveLength(3);
+    expect(html).not.toMatch(/<a |<button|href=/);
+    for (const red of ["Instagram", "TikTok", "Facebook"]) expect(html).toContain('aria-label="' + red + '"');
+  }
   expect(perfil("Facebook","https://facebook.com.example.org/store")).toBeNull();
   expect(perfil("TikTok","https://tiktok.com/@example/video/42")).toBeNull();
   expect(perfil("Instagram","http://instagram.com/example")).toBeNull();
   expect(perfil("Facebook","https://facebook.com/login")).toBeNull();
 });
 
-it("muestra solo las redes configuradas con títulos en ambos idiomas", () => {
+it("enlaza solo las redes configuradas con títulos en ambos idiomas", () => {
   const cuentas = {Instagram:"https://www.instagram.com/example",TikTok:"https://www.tiktok.com/@example",Facebook:"https://www.facebook.com/example"};
   for (const idioma of ["es","en"] as const) {
     const html = renderToStaticMarkup(createElement(IdiomaContext.Provider,{value:idioma},createElement(Redes,{cuentas})));
@@ -39,5 +44,6 @@ it("muestra solo las redes configuradas con títulos en ambos idiomas", () => {
   }
   const solo = renderToStaticMarkup(createElement(Redes,{cuentas:{...cuentas,Instagram:"",Facebook:""}}));
   expect(solo).toContain("TikTok");
-  expect(solo).not.toContain("Facebook");
+  expect(solo.match(/<a /g)).toHaveLength(1);
+  expect(solo.match(/role="img"/g)).toHaveLength(2);
 });

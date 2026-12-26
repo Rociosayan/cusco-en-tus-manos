@@ -502,7 +502,7 @@ function Tienda() {
 
       <footer className="bg-foreground text-background">
         <FranjaAndina />
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 pb-16 text-sm sm:flex-row sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 pt-8 pb-5 text-sm sm:flex-row sm:justify-between">
           <span className="font-display text-lg font-semibold">Cusco en tus manos</span>
           <span className="opacity-75">{tr("Chompas, ponchos y accesorios · Prendas por pedido")}</span>
         </div>
