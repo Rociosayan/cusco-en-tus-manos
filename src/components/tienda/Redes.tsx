@@ -1,12 +1,52 @@
+import { useId } from "react";
 import urls from "@/data/redes.json";
 import { perfil, type Red } from "@/lib/redes";
 import { useTextos } from "@/lib/idioma";
 
-const iconos = {
-  Instagram: <g fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".5"/></g>,
-  Facebook: <path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V2h-3c-3.4 0-5 2-5 5v2H7v4h3v9z"/>,
-  TikTok: <path d="M13 2h3a6 6 0 0 0 6 6v3a9 9 0 0 1-6-2v7a6.5 6.5 0 1 1-8-6.3V13a3.2 3.2 0 1 0 5 3z"/>,
-};
+const nota = "M13 2h3a6 6 0 0 0 6 6v3a9 9 0 0 1-6-2v7a6.5 6.5 0 1 1-8-6.3V13a3.2 3.2 0 1 0 5 3z";
+
+function IconoSocial({ red }: { red: Red }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+      {red === "Instagram" && (
+        <>
+          <defs>
+            <radialGradient id={id} cx="22%" cy="107%" r="115%">
+              <stop stopColor="#FFDC80" />
+              <stop offset=".28" stopColor="#F77737" />
+              <stop offset=".55" stopColor="#FD1D1D" />
+              <stop offset=".75" stopColor="#C13584" />
+              <stop offset="1" stopColor="#833AB4" />
+            </radialGradient>
+          </defs>
+          <rect width="24" height="24" rx="6" fill={`url(#${id})`} />
+          <g fill="none" stroke="white" strokeWidth="1.7">
+            <rect x="4" y="4" width="16" height="16" rx="4.6" />
+            <circle cx="12" cy="12" r="3.9" />
+          </g>
+          <circle cx="17.2" cy="6.9" r="1.1" fill="white" />
+        </>
+      )}
+      {red === "TikTok" && (
+        <>
+          <rect width="24" height="24" rx="6" fill="#000000" />
+          <g transform="translate(1.3 1.4) scale(.85)">
+            <path d={nota} fill="#25F4EE" transform="translate(-1 -1)" />
+            <path d={nota} fill="#FE2C55" transform="translate(1 1)" />
+            <path d={nota} fill="white" />
+          </g>
+        </>
+      )}
+      {red === "Facebook" && (
+        <>
+          <circle cx="12" cy="12" r="12" fill="#0866FF" />
+          <path fill="white" d="M14 23.83V15h2.95l.55-3.5H14V9.35c0-1.06.52-1.95 2.06-1.95H18V4.46A20 20 0 0 0 15.1 4C12 4 10 5.84 10 9.2v2.3H7V15h3v8.83a12 12 0 0 0 4 0Z" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 const orden: Red[] = ["Instagram", "TikTok", "Facebook"];
 
@@ -19,11 +59,7 @@ export function Redes({ cabecera = false, pie = false, cuentas = urls }: { cabec
       {!cabecera && <p className="text-xs font-semibold uppercase tracking-wider">{titulo}</p>}
       <ul aria-label={titulo} className={cabecera ? "flex items-center gap-3 sm:gap-4" : "mt-3 flex flex-wrap items-center gap-x-5 gap-y-3"}>
         {redes.map(({ red, href }) => {
-          const icono = (
-            <svg viewBox="0 0 24 24" fill="currentColor" className="size-6" aria-hidden="true">
-              {iconos[red]}
-            </svg>
-          );
+          const icono = <IconoSocial red={red} />;
           return (
             <li key={red}>
               {href ? (
@@ -32,7 +68,7 @@ export function Redes({ cabecera = false, pie = false, cuentas = urls }: { cabec
                   {icono}{red}
                 </a>
               ) : (
-                <span role="img" aria-label={red} className={cabecera ? "block text-current" : pie ? "block text-background" : "block text-primary"}>
+                <span role="img" aria-label={red} className="block">
                   {icono}
                 </span>
               )}

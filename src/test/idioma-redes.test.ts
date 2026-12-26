@@ -25,6 +25,9 @@ it("muestra tres iconos sin enlaces en cabecera, contacto y pie y rechaza destin
   for (const props of [{cabecera:true}, {}, {pie:true}]) {
     const html = renderToStaticMarkup(createElement(Redes, props));
     expect(html.match(/<svg/g)).toHaveLength(3);
+    for (const color of ["#FFDC80", "#F77737", "#C13584", "#833AB4", "#000000", "#25F4EE", "#FE2C55", "#0866FF"]) {
+      expect(html).toContain(color);
+    }
     expect(html).not.toMatch(/<a |<button|href=/);
     for (const red of ["Instagram", "TikTok", "Facebook"]) expect(html).toContain('aria-label="' + red + '"');
   }
