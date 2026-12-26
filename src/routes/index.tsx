@@ -12,10 +12,20 @@ import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
 import { FotoProducto } from "@/components/tienda/FotoProducto";
 import { toast } from "sonner";
 import { MAX_CANTIDAD, tallaDe, unidades } from "@/lib/bolsa";
-import { precioMinimo, productos, rutaImagen, soles, type Producto } from "@/lib/catalogo";
+import { buscarProducto, precioMinimo, productos, rutaImagen, soles, type Producto } from "@/lib/catalogo";
 import { useBolsa } from "@/lib/use-bolsa";
+import { useFavoritos } from "@/lib/use-favoritos";
 
 const WHATSAPP = "https://wa.me/message/DBVSXH6HES4EO1";
+
+function normalizarBusqueda(texto: string) {
+  return texto.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
+}
+
+function coincideBusqueda(producto: Producto, consulta: string) {
+  if (!consulta) return true;
+  return normalizarBusqueda(producto.nombre).includes(consulta) || normalizarBusqueda(producto.categoria).includes(consulta);
+}
 
 const portada = [
   { src: "/imagenes/ponchos/01-poncho-portada.jpg", alt: "Poncho crema con llamas y vincha, frente a la iglesia" },
@@ -145,6 +155,7 @@ function Tienda() {
       actionButtonStyle: { background: "#065f46", color: "white", whiteSpace: "nowrap" },
     });
   }
+  const favoritos = useFavoritos();
   const [bolsaAbierta, setBolsaAbierta] = useState(false);
   const [ficha, setFicha] = useState<Producto | null>(null);
   const [publico, setPublico] = useState<"" | "hombre" | "mujer">("");
@@ -156,6 +167,7 @@ function Tienda() {
   const [aviso, setAviso] = useState(0);
   const [fotoHero, setFotoHero] = useState(0);
   const [quieto, setQuieto] = useState(false);
+  const [busqueda, setBusqueda] = useState("");
   const texto = copia[idioma];
   const solido = scrolled || menu;
 
@@ -186,22 +198,29 @@ function Tienda() {
     return () => window.clearInterval(id);
   }, [quieto]);
 
-  const chompas = productos.filter((p) => p.categoria === "Chompas");
+  const consulta = normalizarBusqueda(busqueda.trim());
+  const chompas = productos.filter((p) => p.categoria === "Chompas" && coincideBusqueda(p, consulta));
   const ponchos = productos.filter((p) => p.categoria === "Ponchos");
-  const ponchosVisibles = ponchos.filter((p) => !publico || p.publicoObjetivo === publico);
+  const ponchosVisibles = ponchos.filter((p) => (!publico || p.publicoObjetivo === publico) && coincideBusqueda(p, consulta));
   const accesorios = productos.filter((p) => p.categoria === "Accesorios");
-  const vinchas = accesorios.filter((p) => p.grupo === "Vinchas");
+  const todasLasVinchas = accesorios.filter((p) => p.grupo === "Vinchas");
+  const vinchas = todasLasVinchas.filter((p) => coincideBusqueda(p, consulta));
   const prendasMujer = productos.filter((p) => p.publicoObjetivo === "mujer" && (p.categoria === "Chompas" || p.categoria === "Ponchos"));
   const prendaElegida = prendasMujer.find((p) => p.codigo === prendaCombo);
-  const vinchaElegida = vinchas.find((p) => p.codigo === vinchaCombo);
-  const chalinas = accesorios.filter((p) => p.grupo === "Chalinas");
+  const vinchaElegida = todasLasVinchas.find((p) => p.codigo === vinchaCombo);
+  const chalinas = accesorios.filter((p) => p.grupo === "Chalinas" && coincideBusqueda(p, consulta));
+  const productosFavoritos = favoritos.codigos.flatMap((codigo) => {
+    const producto = buscarProducto(codigo);
+    return producto ? [producto] : [];
+  });
+  const sinResultados = consulta.length > 0 && chompas.length + ponchosVisibles.length + vinchas.length + chalinas.length === 0;
   const minChompa = precioMinimo("Chompas");
   const minPoncho = precioMinimo("Ponchos");
 
-  const rejilla = (lista: Producto[], prioridad = false) => (
+  const rejilla = (lista: Producto[], prioridad = false, desdeFavoritos = false) => (
     <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {lista.map((p, i) => (
-        <TarjetaProducto key={p.codigo} producto={p} prioridad={prioridad && i < 2} onVer={() => setFicha(p)} onAgregar={() => agregarDesdeCatalogo(p)} />
+        <TarjetaProducto desdeFavoritos={desdeFavoritos} key={p.codigo} producto={p} prioridad={prioridad && i < 2} favorito={favoritos.tiene(p.codigo)} onFavorito={() => favoritos.alternar(p.codigo)} onVer={() => setFicha(p)} onAgregar={() => agregarDesdeCatalogo(p)} />
       ))}
     </div>
   );
@@ -243,6 +262,10 @@ function Tienda() {
               <span className="opacity-40">/</span>
               <button type="button" onClick={() => setIdioma("en")} aria-pressed={idioma === "en"} className={idioma === "en" ? "text-[#D9A441]" : "opacity-75 transition-opacity hover:opacity-100"}>EN</button>
             </div>
+            <a href="#favoritos" onClick={() => setBusqueda("")} aria-label={`Favoritos, ${favoritos.codigos.length}`} className="inline-flex items-center gap-1 rounded-full border border-current/30 px-2.5 py-2 text-sm font-medium">
+              <span aria-hidden="true">♥</span>
+              <span>{favoritos.codigos.length}</span>
+            </a>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setBolsaAbierta(true)} aria-label={`Abrir bolsa, ${unidades(bolsa.lineas)} artículos`} className="inline-flex items-center gap-2 rounded-full bg-[#7A1E2C] px-3 py-2 text-sm font-medium text-[#FBF6EC] transition-colors duration-300 hover:bg-[#641824]">
               Bolsa
               <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#FBF6EC] px-1.5 text-xs font-bold text-[#7A1E2C]">{unidades(bolsa.lineas)}</span>
@@ -262,6 +285,7 @@ function Tienda() {
               {texto.nav.map(([href, t]) => (
                 <a key={href} href={href} className="rounded-md px-2 py-2.5 text-base hover:bg-[#F3E6D2]" onClick={() => setMenu(false)}>{t}</a>
               ))}
+              <a href="#favoritos" className="rounded-md px-2 py-2.5 text-base hover:bg-[#F3E6D2]" onClick={() => { setMenu(false); setBusqueda(""); }}>Mis favoritos ({favoritos.codigos.length})</a>
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#7A1E2C] px-4 py-3 text-sm font-medium text-[#FBF6EC]" onClick={() => setMenu(false)}>
                 <IconoWhatsapp />
                 {texto.pedir}
@@ -283,7 +307,7 @@ function Tienda() {
               <h1 className="font-display text-5xl leading-[1.02] font-semibold sm:text-6xl lg:text-7xl">{texto.titulo}</h1>
               <p className="mt-4 max-w-md text-lg text-white/90">{texto.subtitulo}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#chompas" className="rounded-full bg-[#7A1E2C] px-6 py-3 font-medium text-[#FBF6EC] transition-colors duration-300 hover:bg-[#641824]">{texto.ver}</a>
+                <a href="#catalogo" className="rounded-full bg-[#7A1E2C] px-6 py-3 font-medium text-[#FBF6EC] transition-colors duration-300 hover:bg-[#641824]">{texto.ver}</a>
                 <a href="#como-comprar" className="rounded-full border border-white px-6 py-3 font-medium text-white transition-colors duration-300 hover:bg-white/15">{texto.como}</a>
               </div>
             </div>
@@ -318,11 +342,37 @@ function Tienda() {
         </section>
 
         <FranjaAndina />
+        <section id="catalogo" aria-label="Buscar productos" className="mx-auto max-w-6xl px-4 pt-10">
+          <label htmlFor="buscar-productos" className="block text-sm font-medium">Buscar productos</label>
+          <input
+            id="buscar-productos"
+            type="search"
+            value={busqueda}
+            onChange={(e) => { setBusqueda(e.target.value); setPublico(""); }}
+            className="mt-2 w-full rounded-md border border-input bg-card px-3 py-2 text-base"
+          />
+          {consulta && (
+            <div className="mt-4">
+              {sinResultados && <p role="status">No encontramos productos con esa búsqueda</p>}
+              <button type="button" onClick={() => setBusqueda("")} className="mt-3 rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary">
+                Limpiar búsqueda
+              </button>
+            </div>
+          )}
+        </section>
+        <section hidden={!!consulta} id="favoritos" className="mx-auto max-w-6xl px-4 pt-10">
+          {encabezado("Favoritos", "Mis favoritos", productosFavoritos.length ? "Estas son las prendas que marcaste." : "Todavía no marcaste prendas.")}
+          {productosFavoritos.length > 0 && rejilla(productosFavoritos, false, true)}
+        </section>
+        {!sinResultados && chompas.length > 0 && (
         <section id="chompas" className="mx-auto max-w-6xl px-4 py-12">
           {encabezado("Sección", "Chompas", `${chompas.length} diseños en mezcla de fibras, talla M/L. Elige el que te guste y súmalo a tu bolsa.`)}
           {rejilla(chompas, true)}
         </section>
+        )}
 
+        {!sinResultados && ponchosVisibles.length > 0 && (
+        <>
         <FranjaAndina />
         <section id="ponchos" className="bg-ivory-deep py-12">
           <div className="mx-auto max-w-6xl px-4">
@@ -337,18 +387,28 @@ function Tienda() {
             {rejilla(ponchosVisibles)}
           </div>
         </section>
+        </>
+        )}
 
+        {!sinResultados && vinchas.length > 0 && (
+        <>
         <FranjaAndina />
         <section id="vinchas" className="mx-auto max-w-6xl px-4 py-12">
           {encabezado("Sección", "Vinchas", `${vinchas.length} diseños de referencia para elegir por separado, a S/ 10.00 cada uno. La disponibilidad se confirma al coordinar el pedido.`)}
           {rejilla(vinchas)}
         </section>
+        </>
+        )}
 
+        {!sinResultados && chalinas.length > 0 && (
+        <>
         <FranjaAndina />
         <section id="accesorios" className="mx-auto max-w-6xl px-4 py-12">
           {encabezado("Sección", "Chalinas", "Chalina tejida por pedido, a S/ 10.00. El material se confirma al coordinar.")}
           {rejilla(chalinas)}
         </section>
+        </>
+        )}
 
         <FranjaAndina />
         <section id="kits" className="bg-secondary py-14 text-secondary-foreground">
@@ -374,7 +434,7 @@ function Tienda() {
                 <h4 className="font-display text-lg font-semibold">2. Elige una vincha</h4>
                 {!prendaElegida ? <p className="mt-2 text-sm text-muted-foreground">Primero selecciona una prenda para ver las vinchas.</p> : (
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                    {vinchas.map((p) => (
+                    {todasLasVinchas.map((p) => (
                       <button key={p.codigo} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setVinchaCombo(p.codigo)} aria-pressed={vinchaCombo === p.codigo} className={`overflow-hidden rounded-lg border-2 bg-card text-left ${vinchaCombo === p.codigo ? "border-primary ring-2 ring-primary/20" : "border-border"}`}>
                         {p.fotografias[0] && <FotoProducto foto={p.fotografias[0]} alt="" className="aspect-[4/3] w-full object-cover" />}
                         <span className="block p-2 text-sm font-medium">{p.nombre}<span className="block text-accent">S/ 10.00</span></span>
@@ -389,14 +449,14 @@ function Tienda() {
               </div>
               <p className="mt-3 text-xs text-muted-foreground">Diseños de referencia. La disponibilidad se confirma al coordinar el pedido.</p>
             </div>
-            <div className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+            <div className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible">
               {kits.map((k) => (
                 <figure key={k.imagen} className="w-[78%] shrink-0 snap-start overflow-hidden rounded-lg bg-background text-foreground md:w-auto">
                   <img src={k.imagen} alt={`Propuesta visual: ${k.nombre}`} loading="lazy" className="aspect-[2/3] w-full object-cover" />
                   <figcaption className="p-4">
                     <p className="font-display text-lg font-semibold leading-tight">{k.nombre}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{k.piezas.join(" · ")}</p>
-                    <p className="mt-3 rounded-md bg-muted p-2 text-xs text-muted-foreground">Las vinchas y la chalina del catálogo cuestan S/ 10. Falta confirmar qué chompa del catálogo corresponde a la foto. No tiene precio de conjunto.</p>
+                    <p className="mt-3 rounded-md bg-muted p-2 text-xs text-muted-foreground">Las vinchas y la chalina del catálogo cuestan S/ 10. Las fotos son referenciales. Cada pieza se vende por separado.</p>
                   </figcaption>
                 </figure>
               ))}
