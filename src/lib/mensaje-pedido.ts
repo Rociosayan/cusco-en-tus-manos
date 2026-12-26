@@ -1,3 +1,4 @@
+import { nombreProducto, type Idioma } from "./idioma";
 import { buscarProducto, tienePrecio } from "@/lib/catalogo";
 import { subtotalLinea, totalBolsa, type LineaBolsa } from "@/lib/bolsa";
 
@@ -27,10 +28,22 @@ function detalleLinea(linea: LineaBolsa): string | null {
   return `${linea.cantidad} unidades de ${producto.nombre}${talla}, a ${unitario} cada una, subtotal ${subtotal}`;
 }
 
-export function armarMensajePedido(datos: DatosMensaje, lineas: LineaBolsa[]): string {
+export function armarMensajePedido(datos: DatosMensaje, lineas: LineaBolsa[], idioma: Idioma = "es"): string {
   const nombre = datos.nombre.trim();
   const ciudad = datos.ciudad.trim();
   const observacion = datos.observacion.trim();
+  if (idioma === "en") {
+    const items = lineas.map(l => {
+      const p = buscarProducto(l.codigo);
+      if (!p) return "";
+      const size = l.talla ? `, size ${l.talla}` : "";
+      const price = tienePrecio(p) ? `S/ ${p.precioVentaPen.toFixed(2)} each, subtotal S/ ${subtotalLinea(l).toFixed(2)}` : "price to be confirmed";
+      return `${l.cantidad} × ${nombreProducto(p, idioma)}${size}, ${price}`;
+    });
+    return [`Hello, I’m ${nombre}. I’d like to order:`, ...items,
+      `Items total: S/ ${totalBolsa(lineas).toFixed(2)}. Delivery city: ${ciudad}.`,
+      observacion && `Note: ${observacion}`, "Could you confirm availability and shipping costs?"].filter(Boolean).join("\n");
+  }
   const detalles = lineas.map(detalleLinea).filter((texto): texto is string => !!texto);
   const pedido = detalles.length === 1 ? detalles[0] : detalles.join("; ");
   const total = solesMensaje(totalBolsa(lineas));

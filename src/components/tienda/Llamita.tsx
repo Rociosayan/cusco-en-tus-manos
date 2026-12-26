@@ -1,3 +1,4 @@
+import { useTextos } from "@/lib/idioma";
 import { useEffect, useRef, useState } from "react";
 
 const CLAVE = "cusco-en-tus-manos-llamita-apagada";
@@ -8,6 +9,7 @@ export function avisarLlamita() {
 }
 
 export function Llamita() {
+  const { tr } = useTextos();
   const [puede, setPuede] = useState(false);
   const [apagada, setApagada] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
@@ -108,7 +110,7 @@ export function Llamita() {
         type="button"
         onClick={alternar}
         aria-pressed={!apagada}
-        aria-label={apagada ? "Mostrar llamita" : "Ocultar llamita"}
+        aria-label={apagada ? tr("Mostrar llamita") : tr("Ocultar llamita")}
         className="fixed bottom-4 left-4 z-40 grid h-12 w-12 place-items-center rounded-full border border-border bg-card/95 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-card"
       >
         <svg viewBox="0 0 44 48" className="h-7 w-7" aria-hidden="true">

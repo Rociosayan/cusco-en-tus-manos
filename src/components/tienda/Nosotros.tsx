@@ -1,3 +1,4 @@
+import { useTextos } from "@/lib/idioma";
 const bloques = [
   {
     titulo: "Nosotros",
@@ -26,17 +27,18 @@ const bloques = [
 ] as const;
 
 export function Nosotros() {
+  const { tr } = useTextos();
   return (
     <section id="nosotros" className="mx-auto max-w-6xl px-4 py-14">
       <div className="mb-6 max-w-2xl sm:mb-8">
-        <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">La empresa</p>
-        <h2 className="font-display mt-1 text-3xl font-semibold sm:text-4xl">Nosotros</h2>
+        <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">{tr("La empresa")}</p>
+        <h2 className="font-display mt-1 text-3xl font-semibold sm:text-4xl">{tr("Nosotros")}</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {bloques.map((bloque) => (
           <article key={bloque.titulo} className="rounded-lg border border-border bg-card p-5">
-            <h3 className="font-display text-xl font-semibold">{bloque.titulo}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{bloque.texto}</p>
+            <h3 className="font-display text-xl font-semibold">{tr(bloque.titulo)}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{tr(bloque.texto)}</p>
           </article>
         ))}
       </div>

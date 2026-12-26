@@ -1,0 +1,43 @@
+import { expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { productos } from "@/lib/catalogo";
+import { IdiomaContext, textos } from "@/lib/idioma";
+import { perfil } from "@/lib/redes";
+import { Redes } from "@/components/tienda/Redes";
+import { armarMensajePedido } from "@/lib/mensaje-pedido";
+
+it("traduce las 31 prendas sin alterar los códigos ni el importe", () => {
+  const es = textos("es"), en = textos("en");
+  expect(productos).toHaveLength(31);
+  for (const p of productos) {
+    expect(es.nombre(p)).toBe(p.nombre);
+    expect(en.nombre(p)).not.toBe(p.nombre);
+  }
+  const datos = { nombre: "Prueba", ciudad: "Cusco", observacion: "Por la tarde" };
+  const pedido = [{ codigo: "CHO-TRA-004", talla: "M/L", cantidad: 2 }];
+  expect(armarMensajePedido(datos,pedido,"es")).toContain("120,00");
+  const texto = armarMensajePedido(datos,pedido,"en");
+  for(const parte of ["Llama sweater","120.00","Por la tarde","Cusco"]) expect(texto).toContain(parte);
+});
+
+it("oculta perfiles vacíos y rechaza destinos incorrectos", () => {
+  expect(renderToStaticMarkup(createElement(Redes))).toBe("");
+  expect(perfil("Facebook","https://facebook.com.example.org/store")).toBeNull();
+  expect(perfil("TikTok","https://tiktok.com/@example/video/42")).toBeNull();
+  expect(perfil("Instagram","http://instagram.com/example")).toBeNull();
+  expect(perfil("Facebook","https://facebook.com/login")).toBeNull();
+});
+
+it("muestra solo las redes configuradas con títulos en ambos idiomas", () => {
+  const cuentas = {Instagram:"https://www.instagram.com/example",TikTok:"https://www.tiktok.com/@example",Facebook:"https://www.facebook.com/example"};
+  for (const idioma of ["es","en"] as const) {
+    const html = renderToStaticMarkup(createElement(IdiomaContext.Provider,{value:idioma},createElement(Redes,{cuentas})));
+    expect(html).toContain(idioma==="es"?"Síguenos":"Follow us");
+    for(const url of Object.values(cuentas)) expect(html).toContain(url);
+    expect(html.match(/noopener noreferrer/g)).toHaveLength(3);
+  }
+  const solo = renderToStaticMarkup(createElement(Redes,{cuentas:{...cuentas,Instagram:"",Facebook:""}}));
+  expect(solo).toContain("TikTok");
+  expect(solo).not.toContain("Facebook");
+});

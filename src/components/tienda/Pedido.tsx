@@ -1,3 +1,4 @@
+import { useTextos } from "@/lib/idioma";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { buscarProducto, precioTexto, soles, tienePrecio } from "@/lib/catalogo";
 import { subtotalLinea, totalBolsa, type LineaBolsa } from "@/lib/bolsa";
@@ -36,6 +37,7 @@ type MensajeProps = {
 const campo = "mt-1 w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm outline-hidden focus:border-primary";
 
 export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: FormularioProps) {
+  const { tr } = useTextos();
   const [errores, setErrores] = useState<Errores>({});
   const nombreRef = useRef<HTMLInputElement>(null);
   const ciudadRef = useRef<HTMLInputElement>(null);
@@ -50,8 +52,8 @@ export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: F
   const enviar = (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
     const siguientes: Errores = {};
-    if (!datos.nombre.trim()) siguientes.nombre = "Escribe tu nombre.";
-    if (!datos.ciudad.trim()) siguientes.ciudad = "Escribe la ciudad de entrega.";
+    if (!datos.nombre.trim()) siguientes.nombre = tr("Escribe tu nombre.");
+    if (!datos.ciudad.trim()) siguientes.ciudad = tr("Escribe la ciudad de entrega.");
     setErrores(siguientes);
     if (siguientes.nombre) {
       nombreRef.current?.focus();
@@ -66,9 +68,9 @@ export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: F
 
   return (
     <form className="flex flex-col gap-4" onSubmit={enviar} noValidate>
-      <p className="text-sm text-[#2E1D17]/70">Completa tus datos para revisar el pedido. Nombre y ciudad son obligatorios.</p>
+      <p className="text-sm text-[#2E1D17]/70">{tr("Completa tus datos para revisar el pedido. Nombre y ciudad son obligatorios.")}</p>
       <div>
-        <label htmlFor="pedido-nombre" className="text-sm font-medium">Nombre</label>
+        <label htmlFor="pedido-nombre" className="text-sm font-medium">{tr("Nombre")}</label>
         <input
           ref={nombreRef}
           id="pedido-nombre"
@@ -83,7 +85,7 @@ export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: F
         {errores.nombre && <p id="pedido-nombre-error" className="mt-1 text-sm text-[#7A1E2C]">{errores.nombre}</p>}
       </div>
       <div>
-        <label htmlFor="pedido-ciudad" className="text-sm font-medium">Ciudad de entrega</label>
+        <label htmlFor="pedido-ciudad" className="text-sm font-medium">{tr("Ciudad de entrega")}</label>
         <input
           ref={ciudadRef}
           id="pedido-ciudad"
@@ -98,7 +100,7 @@ export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: F
         {errores.ciudad && <p id="pedido-ciudad-error" className="mt-1 text-sm text-[#7A1E2C]">{errores.ciudad}</p>}
       </div>
       <div>
-        <label htmlFor="pedido-observacion" className="text-sm font-medium">Observación (opcional)</label>
+        <label htmlFor="pedido-observacion" className="text-sm font-medium">{tr("Observación (opcional)")}</label>
         <textarea
           id="pedido-observacion"
           name="observacion"
@@ -110,10 +112,10 @@ export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: F
       </div>
       <div className="flex flex-col gap-2">
         <button type="submit" className="rounded-full bg-[#7A1E2C] px-5 py-2.5 text-sm font-medium text-[#FBF6EC] transition-colors hover:bg-[#641824]">
-          Ver resumen
+          {tr("Ver resumen")}
         </button>
         <button type="button" onClick={onVolver} className="text-sm font-medium text-[#7A1E2C] underline underline-offset-2">
-          Volver a la bolsa
+          {tr("Volver a la bolsa")}
         </button>
       </div>
     </form>
@@ -121,6 +123,7 @@ export function FormularioPedido({ datos, onCambiar, onVolver, onVerResumen }: F
 }
 
 export function ResumenPedido({ datos, lineas, onVolverFormulario, onVolverBolsa, onPrepararMensaje }: ResumenProps) {
+  const { tr, nombre, en } = useTextos();
   const total = totalBolsa(lineas);
   const observacion = datos.observacion.trim();
 
@@ -132,16 +135,16 @@ export function ResumenPedido({ datos, lineas, onVolverFormulario, onVolverBolsa
     <div className="flex flex-col gap-4">
       <dl className="grid gap-2 text-sm">
         <div>
-          <dt className="text-[#2E1D17]/70">Nombre</dt>
+          <dt className="text-[#2E1D17]/70">{tr("Nombre")}</dt>
           <dd className="font-medium">{datos.nombre.trim()}</dd>
         </div>
         <div>
-          <dt className="text-[#2E1D17]/70">Ciudad de entrega</dt>
+          <dt className="text-[#2E1D17]/70">{tr("Ciudad de entrega")}</dt>
           <dd className="font-medium">{datos.ciudad.trim()}</dd>
         </div>
         {observacion && (
           <div>
-            <dt className="text-[#2E1D17]/70">Observación</dt>
+            <dt className="text-[#2E1D17]/70">{tr("Observación")}</dt>
             <dd className="font-medium">{observacion}</dd>
           </div>
         )}
@@ -153,28 +156,29 @@ export function ResumenPedido({ datos, lineas, onVolverFormulario, onVolverBolsa
           const unitario = tienePrecio(producto) ? producto.precioVentaPen : null;
           return (
             <li key={`${linea.codigo}-${linea.talla}`} className="border-b border-[#E1D6C6] pb-3 text-sm">
-              <p className="font-medium">{producto.nombre}</p>
-              {linea.talla && <p className="text-[#2E1D17]/70">Talla {linea.talla}</p>}
-              <p>Cantidad: {linea.cantidad}</p>
-              <p>Precio unitario: {unitario !== null ? soles(unitario) : precioTexto(producto)}</p>
+              <p className="font-medium">{nombre(producto)}</p>
+              {linea.talla && <p className="text-[#2E1D17]/70">{tr("Talla")} {linea.talla}</p>}
+              <p>{tr("Cantidad:")} {linea.cantidad}</p>
+              <p>{tr("Precio unitario:")} {unitario !== null ? soles(unitario) : tr(precioTexto(producto))}</p>
               <p className="font-semibold">Subtotal: {unitario !== null ? soles(subtotalLinea(linea)) : "—"}</p>
             </li>
           );
         })}
       </ul>
       <p className="flex items-center justify-between text-lg font-semibold">
-        <span>Total de prendas</span>
+        <span>{tr("Total de prendas")}</span>
         <span>{soles(total)}</span>
       </p>
+      <p className="text-sm text-muted-foreground">{en ? "Shipping is not included. Confirm the cost and date via WhatsApp." : "El envío se calcula aparte. Confirma el costo y la fecha por WhatsApp."}</p>
       <div className="flex flex-col gap-2">
         <button type="button" onClick={onPrepararMensaje} className="rounded-full bg-[#7A1E2C] px-5 py-2.5 text-sm font-medium text-[#FBF6EC] transition-colors hover:bg-[#641824]">
-          Preparar mensaje
+          {tr("Preparar mensaje")}
         </button>
         <button type="button" onClick={onVolverFormulario} className="text-sm font-medium text-[#7A1E2C] underline underline-offset-2">
-          Volver al formulario
+          {tr("Volver al formulario")}
         </button>
         <button type="button" onClick={onVolverBolsa} className="text-sm font-medium text-[#7A1E2C] underline underline-offset-2">
-          Volver a la bolsa
+          {tr("Volver a la bolsa")}
         </button>
       </div>
     </div>
@@ -182,7 +186,8 @@ export function ResumenPedido({ datos, lineas, onVolverFormulario, onVolverBolsa
 }
 
 export function MensajePedido({ datos, lineas, whatsapp, onVolverResumen }: MensajeProps) {
-  const texto = armarMensajePedido(datos, lineas);
+  const { tr, en } = useTextos();
+  const texto = armarMensajePedido(datos, lineas, en ? "en" : "es");
   const [copiado, setCopiado] = useState(false);
   const [avisoCopia, setAvisoCopia] = useState("");
   const campoRef = useRef<HTMLTextAreaElement>(null);
@@ -199,7 +204,7 @@ export function MensajePedido({ datos, lineas, whatsapp, onVolverResumen }: Mens
       setAvisoCopia("");
     } catch {
       setCopiado(false);
-      setAvisoCopia("No se pudo copiar automáticamente. Selecciona el texto y cópialo con Ctrl+C.");
+      setAvisoCopia(tr("No se pudo copiar automáticamente. Selecciona el texto y cópialo con Ctrl+C."));
       campoRef.current?.focus();
       campoRef.current?.select();
     }
@@ -207,9 +212,9 @@ export function MensajePedido({ datos, lineas, whatsapp, onVolverResumen }: Mens
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-[#2E1D17]/70">Copia este texto, pégalo en el chat de WhatsApp y decide si lo envías.</p>
+      <p className="text-sm text-[#2E1D17]/70">{tr("Copia este texto, pégalo en el chat de WhatsApp y decide si lo envías.")}</p>
       <div>
-        <label htmlFor="pedido-mensaje" className="text-sm font-medium">Mensaje del pedido</label>
+        <label htmlFor="pedido-mensaje" className="text-sm font-medium">{tr("Mensaje del pedido")}</label>
         <textarea
           ref={campoRef}
           id="pedido-mensaje"
@@ -219,11 +224,11 @@ export function MensajePedido({ datos, lineas, whatsapp, onVolverResumen }: Mens
           className="mt-1 w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm outline-hidden focus:border-primary"
         />
       </div>
-      {copiado && <p className="text-sm font-medium text-[#7A1E2C]">Pedido copiado</p>}
+      {copiado && <p className="text-sm font-medium text-[#7A1E2C]">{tr("Pedido copiado")}</p>}
       {avisoCopia && <p className="text-sm text-[#7A1E2C]">{avisoCopia}</p>}
       <div className="flex flex-col gap-2">
         <button type="button" onClick={copiar} className="rounded-full bg-[#7A1E2C] px-5 py-2.5 text-sm font-medium text-[#FBF6EC] transition-colors hover:bg-[#641824]">
-          Copiar pedido
+          {tr("Copiar pedido")}
         </button>
         <a
           href={whatsapp}
@@ -231,10 +236,10 @@ export function MensajePedido({ datos, lineas, whatsapp, onVolverResumen }: Mens
           rel="noreferrer"
           className="inline-flex items-center justify-center rounded-full border border-[#7A1E2C] px-5 py-2.5 text-sm font-medium text-[#7A1E2C]"
         >
-          Abrir WhatsApp
+          {tr("Abrir WhatsApp")}
         </a>
         <button type="button" onClick={onVolverResumen} className="text-sm font-medium text-[#7A1E2C] underline underline-offset-2">
-          Volver al resumen
+          {tr("Volver al resumen")}
         </button>
       </div>
     </div>
