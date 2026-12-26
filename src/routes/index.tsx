@@ -1,3 +1,5 @@
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestUrl } from "@tanstack/react-start/server";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Bolsa } from "@/components/tienda/Bolsa";
@@ -8,7 +10,8 @@ import { Nosotros } from "@/components/tienda/Nosotros";
 import { Llamita } from "@/components/tienda/Llamita";
 import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
 import { FotoProducto } from "@/components/tienda/FotoProducto";
-import { unidades } from "@/lib/bolsa";
+import { toast } from "sonner";
+import { MAX_CANTIDAD, tallaDe, unidades } from "@/lib/bolsa";
 import { precioMinimo, productos, rutaImagen, soles, type Producto } from "@/lib/catalogo";
 import { useBolsa } from "@/lib/use-bolsa";
 
@@ -65,6 +68,12 @@ const copia = {
   },
 } as const;
 
+const siteOrigin = createIsomorphicFn()
+  .server(() => getRequestUrl().origin)
+  .client(() => window.location.origin);
+
+const shareAlt = "Cusco en tus manos · Poncho andino y vincha en Cusco";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -73,6 +82,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Cusco en tus manos" },
       { property: "og:description", content: "Chompas, ponchos y accesorios cusqueños por pedido." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: siteOrigin() + "/cusco-compartir.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: shareAlt },
+      { name: "twitter:image", content: siteOrigin() + "/cusco-compartir.jpg" },
+      { name: "twitter:image:alt", content: shareAlt },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -93,6 +108,43 @@ const pasos = [
 
 function Tienda() {
   const bolsa = useBolsa();
+
+  function agregarDesdeCatalogo(...seleccion: Producto[]) {
+    const piezas = seleccion.map((producto) => {
+      const cantidad = bolsa.lineas.find(
+        (linea) => linea.codigo === producto.codigo && linea.talla === tallaDe(producto),
+      )?.cantidad ?? 0;
+      return { producto, cantidad };
+    });
+    const en = idioma === "en";
+    const limite = piezas.some(({ cantidad }) => cantidad >= MAX_CANTIDAD);
+    if (!limite) {
+      piezas.forEach(({ producto }) => bolsa.agregar(producto));
+    }
+    const titulo = limite
+      ? (en ? "Quantity limit reached. Nothing added." : "Límite alcanzado. No se agregó nada.")
+      : piezas.length === 2
+        ? (en ? "Both items added to bag" : "Agregaste las dos piezas a la bolsa")
+        : (en ? "Added to bag" : "Agregaste a la bolsa");
+    const avisar = limite ? toast.warning : toast.success;
+    avisar(titulo, {
+      id: "bolsa-catalogo",
+      duration: piezas.length === 2 ? 6000 : 4500,
+      description: (
+        <span className="grid gap-1">
+          {piezas.map(({ producto, cantidad }) => (
+            <span key={producto.codigo}>{producto.nombre} × {limite ? cantidad : cantidad + 1}</span>
+          ))}
+        </span>
+      ),
+      style: limite ? {} : { background: "#ecfdf5", color: "#064e3b", borderColor: "#a7f3d0" },
+      action: {
+        label: en ? "View bag" : "Ver bolsa",
+        onClick: () => setBolsaAbierta(true),
+      },
+      actionButtonStyle: { background: "#065f46", color: "white", whiteSpace: "nowrap" },
+    });
+  }
   const [bolsaAbierta, setBolsaAbierta] = useState(false);
   const [ficha, setFicha] = useState<Producto | null>(null);
   const [publico, setPublico] = useState<"" | "hombre" | "mujer">("");
@@ -149,7 +201,7 @@ function Tienda() {
   const rejilla = (lista: Producto[], prioridad = false) => (
     <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {lista.map((p, i) => (
-        <TarjetaProducto key={p.codigo} producto={p} prioridad={prioridad && i < 2} onVer={() => setFicha(p)} onAgregar={() => bolsa.agregar(p)} />
+        <TarjetaProducto key={p.codigo} producto={p} prioridad={prioridad && i < 2} onVer={() => setFicha(p)} onAgregar={() => agregarDesdeCatalogo(p)} />
       ))}
     </div>
   );
@@ -333,7 +385,7 @@ function Tienda() {
               </div>
               <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm">{prendaElegida && vinchaElegida ? `${prendaElegida.nombre} + ${vinchaElegida.nombre} = ${soles((prendaElegida.precioVentaPen ?? 0) + 10)}` : "Elige las dos piezas para ver el total."}</p>
-                <button type="button" disabled={!prendaElegida || !vinchaElegida} onMouseDown={(e) => e.preventDefault()} onClick={() => { if (prendaElegida && vinchaElegida) { bolsa.agregar(prendaElegida); bolsa.agregar(vinchaElegida); } }} className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50">Agregar las dos piezas a la bolsa</button>
+                <button type="button" disabled={!prendaElegida || !vinchaElegida} onMouseDown={(e) => e.preventDefault()} onClick={() => { if (prendaElegida && vinchaElegida) { agregarDesdeCatalogo(prendaElegida, vinchaElegida); } }} className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50">Agregar las dos piezas a la bolsa</button>
               </div>
               <p className="mt-3 text-xs text-muted-foreground">Diseños de referencia. La disponibilidad se confirma al coordinar el pedido.</p>
             </div>
@@ -381,7 +433,18 @@ function Tienda() {
         </div>
       </footer>
 
-      <Ficha producto={ficha} onCerrar={() => setFicha(null)} onAgregar={(producto, cantidad) => bolsa.agregar(producto, cantidad)} />
+      <a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={idioma === "es" ? "Chatear por WhatsApp" : "Chat on WhatsApp"}
+        title="WhatsApp"
+        className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white transition-colors hover:bg-[#128C57] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:right-6 [&_svg]:size-10"
+      >
+        <IconoWhatsapp />
+      </a>
+
+      <Ficha producto={ficha} idioma={idioma} lineas={bolsa.lineas} onVerBolsa={() => { setFicha(null); setBolsaAbierta(true); }} onCerrar={() => setFicha(null)} onAgregar={(producto, cantidad) => bolsa.agregar(producto, cantidad)} />
       <Bolsa abierta={bolsaAbierta} onAbrir={setBolsaAbierta} lineas={bolsa.lineas} onCambiar={bolsa.cambiar} onQuitar={bolsa.quitar} whatsapp={WHATSAPP} />
       <Llamita />
     </div>

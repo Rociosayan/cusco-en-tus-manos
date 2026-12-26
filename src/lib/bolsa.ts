@@ -31,9 +31,10 @@ export function leerLineas(texto: string | null): LineaBolsa[] {
 export function agregarLinea(lineas: LineaBolsa[], codigo: string, talla: string, n = 1): LineaBolsa[] {
   const suma = Math.min(MAX_CANTIDAD, Math.max(1, Math.floor(n)));
   const i = lineas.findIndex((l) => l.codigo === codigo && l.talla === talla);
-  if (i < 0) return [...lineas, { codigo, talla, cantidad: suma }];
+  const actual = lineas[i];
+  if (!actual) return [...lineas, { codigo, talla, cantidad: suma }];
   const copia = lineas.slice();
-  copia[i] = { ...copia[i], cantidad: Math.min(MAX_CANTIDAD, copia[i].cantidad + suma) };
+  copia[i] = { ...actual, cantidad: Math.min(MAX_CANTIDAD, actual.cantidad + suma) };
   return copia;
 }
 
