@@ -163,7 +163,7 @@ export function ResumenPedido({ datos, lineas, onVolverFormulario, onVolverBolsa
         })}
       </ul>
       <p className="flex items-center justify-between text-lg font-semibold">
-        <span>Total</span>
+        <span>Total de prendas</span>
         <span>{soles(total)}</span>
       </p>
       <div className="flex flex-col gap-2">

@@ -9,15 +9,15 @@ function correoValido(correo: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
 }
 
-export function Contacto() {
+export function Contacto({ whatsapp }: { whatsapp: string }) {
   const [campos, setCampos] = useState<Campos>(vacio);
   const [errores, setErrores] = useState<Errores>({});
-  const [gracias, setGracias] = useState("");
+  const [borrador, setBorrador] = useState("");
 
   const actualizar = (campo: keyof Campos, valor: string) => {
     setCampos((actual) => ({ ...actual, [campo]: valor }));
     setErrores((actual) => ({ ...actual, [campo]: undefined }));
-    setGracias("");
+    setBorrador("");
   };
 
   const enviar = (evento: FormEvent<HTMLFormElement>) => {
@@ -29,11 +29,10 @@ export function Contacto() {
     if (!campos.mensaje.trim()) siguientes.mensaje = "Escribe tu mensaje.";
     setErrores(siguientes);
     if (Object.keys(siguientes).length > 0) {
-      setGracias("");
+      setBorrador("");
       return;
     }
-    setGracias(`Gracias, ${campos.nombre.trim()}. Te responderemos pronto.`);
-    setCampos(vacio);
+    setBorrador(`Hola, soy ${campos.nombre.trim()}. Mi correo es ${campos.correo.trim()}.\n${campos.mensaje.trim()}`);
   };
 
   const campo = "mt-1 w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm outline-hidden focus:border-primary";
@@ -52,6 +51,7 @@ export function Contacto() {
           <p className="mt-1 font-medium">Lunes a sábado, de 9:00 a 18:00.</p>
         </div>
         <form className="rounded-lg border border-border bg-card p-5" onSubmit={enviar} noValidate>
+          <p className="mb-4 text-sm">Prepara tu mensaje aquí. Tú decides cuándo enviarlo por WhatsApp.</p>
           <div className="grid gap-4">
             <label className="block text-sm font-medium">
               Nombre
@@ -70,9 +70,15 @@ export function Contacto() {
             </label>
           </div>
           <button type="submit" className="mt-5 rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-accent">
-            Enviar mensaje
+            Preparar consulta
           </button>
-          {gracias && <p className="mt-4 text-sm font-medium text-foreground" role="status">{gracias}</p>}
+          {borrador && (
+            <div className="mt-4 space-y-3" role="status">
+              <p>Tu consulta está lista. Copia el texto, abre WhatsApp y pégalo en el chat para enviarlo.</p>
+              <textarea aria-label="Consulta para WhatsApp" readOnly value={borrador} className={campo} rows={4} onFocus={(e) => e.target.select()} />
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-block font-semibold text-primary underline">Abrir WhatsApp</a>
+            </div>
+          )}
         </form>
       </div>
     </section>

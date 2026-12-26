@@ -243,20 +243,20 @@ function Tienda() {
         )}
       </p>
       <header className={`sticky top-0 z-40 transition-colors duration-300 ${solido ? "bg-[#FBF6EC] text-[#2E1D17] shadow-[0_8px_24px_rgba(46,29,23,0.08)]" : "bg-transparent text-white"}`}>
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-          <a href="#inicio" className="flex min-w-0 shrink-0 items-center gap-2 whitespace-nowrap" aria-label="Cusco en tus manos, inicio" onClick={() => setMenu(false)}>
+        <div className="mx-auto flex max-w-[94rem] items-center gap-1 px-2 py-3 sm:gap-3 sm:px-4">
+          <a href="#inicio" className="flex min-w-0 items-center gap-1 sm:shrink-0 sm:gap-2 sm:whitespace-nowrap" aria-label="Cusco en tus manos, inicio" onClick={() => setMenu(false)}>
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
               <path d="M8 1.1 14.9 8 8 14.9 1.1 8Z" fill="none" stroke="currentColor" strokeWidth="1.2" />
               <path d="M8 4.4 11.6 8 8 11.6 4.4 8Z" fill="#D9A441" />
             </svg>
-            <span className="font-display text-base font-medium tracking-wide sm:text-lg">Cusco en tus manos</span>
+            <span className="font-display text-sm leading-tight font-medium tracking-wide sm:text-lg">Cusco en tus manos</span>
           </a>
-          <nav aria-label="Secciones" className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex">
+          <nav aria-label="Secciones" className="hidden min-w-0 flex-1 items-center justify-center gap-3 min-[1460px]:flex">
             {texto.nav.map(([href, t]) => (
-              <a key={href} href={href} className={enlace}>{t}</a>
+              <a key={href} href={href} onClick={() => { setBusqueda(""); setPublico(""); }} className={enlace}>{t}</a>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-3 lg:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <div className="flex items-center gap-1 text-xs font-medium tracking-wide">
               <button type="button" onClick={() => setIdioma("es")} aria-pressed={idioma === "es"} className={idioma === "es" ? "text-[#D9A441]" : "opacity-75 transition-opacity hover:opacity-100"}>ES</button>
               <span className="opacity-40">/</span>
@@ -267,23 +267,24 @@ function Tienda() {
               <span>{favoritos.codigos.length}</span>
             </a>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setBolsaAbierta(true)} aria-label={`Abrir bolsa, ${unidades(bolsa.lineas)} artículos`} className="inline-flex items-center gap-2 rounded-full bg-[#7A1E2C] px-3 py-2 text-sm font-medium text-[#FBF6EC] transition-colors duration-300 hover:bg-[#641824]">
-              Bolsa
+              <span className="hidden sm:inline">Bolsa</span>
+              <svg className="size-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Zm4 0V5a4 4 0 0 1 8 0v2" /></svg>
               <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#FBF6EC] px-1.5 text-xs font-bold text-[#7A1E2C]">{unidades(bolsa.lineas)}</span>
             </button>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-[#7A1E2C] px-4 py-2 text-sm font-medium text-[#FBF6EC] transition-colors duration-300 hover:bg-[#641824] xl:inline-flex">
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-[#7A1E2C] px-4 py-2 text-sm font-medium text-[#FBF6EC] transition-colors duration-300 hover:bg-[#641824] min-[1460px]:inline-flex">
               <IconoWhatsapp />
               {texto.pedir}
             </a>
-            <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-current/30 xl:hidden" aria-expanded={menu} aria-label={menu ? texto.cerrar : texto.menu} onClick={() => setMenu((v) => !v)}>
+            <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-current/30 min-[1460px]:hidden" aria-expanded={menu} aria-label={menu ? texto.cerrar : texto.menu} onClick={() => setMenu((v) => !v)}>
               {menu ? <IconoCerrar /> : <IconoMenu />}
             </button>
           </div>
         </div>
         {menu && (
-          <nav aria-label="Secciones" className="absolute inset-x-0 top-full border-t border-[#E1D6C6] bg-[#FBF6EC] px-4 py-3 text-[#2E1D17] shadow-lg xl:hidden">
+          <nav aria-label="Secciones" className="absolute inset-x-0 top-full border-t border-[#E1D6C6] bg-[#FBF6EC] px-4 py-3 text-[#2E1D17] shadow-lg min-[1460px]:hidden">
             <div className="mx-auto flex max-w-6xl flex-col gap-1">
               {texto.nav.map(([href, t]) => (
-                <a key={href} href={href} className="rounded-md px-2 py-2.5 text-base hover:bg-[#F3E6D2]" onClick={() => setMenu(false)}>{t}</a>
+                <a key={href} href={href} className="rounded-md px-2 py-2.5 text-base hover:bg-[#F3E6D2]" onClick={() => { setBusqueda(""); setPublico(""); setMenu(false); }}>{t}</a>
               ))}
               <a href="#favoritos" className="rounded-md px-2 py-2.5 text-base hover:bg-[#F3E6D2]" onClick={() => { setMenu(false); setBusqueda(""); }}>Mis favoritos ({favoritos.codigos.length})</a>
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#7A1E2C] px-4 py-3 text-sm font-medium text-[#FBF6EC]" onClick={() => setMenu(false)}>
@@ -482,7 +483,7 @@ function Tienda() {
         <FranjaAndina />
         <Nosotros />
         <FranjaAndina />
-        <Contacto />
+        <Contacto whatsapp={WHATSAPP} />
       </main>
 
       <footer className="bg-foreground text-background">
